@@ -100,5 +100,6 @@ ones matter, and `--base main` shows what such a pull request fixes or introduce
 
 ## Contributing
 
+For how it works inside, see the [architecture diagram](https://github.com/hvt-rohit-mutha/vulntracer/blob/main/docs/Vulntracer_Architecture.pdf).
 See [CONTRIBUTING.md](https://github.com/hvt-rohit-mutha/vulntracer/blob/main/CONTRIBUTING.md). Report security problems as described in
 [SECURITY.md](https://github.com/hvt-rohit-mutha/vulntracer/blob/main/SECURITY.md). Licensed under [Apache 2.0](https://github.com/hvt-rohit-mutha/vulntracer/blob/main/LICENSE).

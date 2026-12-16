@@ -19,7 +19,9 @@ Write a failing test first, then the change.
 
 ## Where things are
 
-All paths are under `src/vulntracer/` unless they start with `plugins/`.
+[The architecture diagram](docs/Vulntracer_Architecture.pdf) shows how a scan flows, what
+`vulntracer analyze` does for each finding, and what leaves the computer. All paths are under
+`src/vulntracer/` unless they start with `plugins/`.
 
 | File | What it does |
 | --- | --- |
@@ -46,5 +48,8 @@ All paths are under `src/vulntracer/` unless they start with `plugins/`.
 
 `plugins/vulntracer/skills/vulntracer/SKILL.md` is generated. Edit the files in `ai/instructions/`,
 then run `python scripts/build_skill.py`. A test fails if the two disagree.
+
+The architecture diagram is drawn by `scripts/build_architecture.py` (it needs `pip install reportlab`).
+Rebuild it when you change something it shows.
 
 To update osv-scanner, change the version and every checksum in `scanner/osv_scanner.py`, then run the live tests.
