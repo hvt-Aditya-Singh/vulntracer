@@ -70,8 +70,8 @@ vulntracer analyze
 ```
 
 It works with Claude, OpenAI, services that speak OpenAI's format (such as OpenRouter or Gemini),
-and local models through Ollama. See [Analysing with your own AI key](docs/ai-analysis.md), and
-[Ways to run Vulntracer](docs/ai-modes.md) for who sees your code in each case.
+and local models through Ollama. See [Analysing with your own AI key](https://github.com/hvt-rohit-mutha/vulntracer/blob/main/docs/ai-analysis.md), and
+[Ways to run Vulntracer](https://github.com/hvt-rohit-mutha/vulntracer/blob/main/docs/ai-modes.md) for who sees your code in each case.
 
 ## How far to trust it
 
