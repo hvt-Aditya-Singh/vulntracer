@@ -36,7 +36,15 @@ All paths are under `src/vulntracer/` unless they start with `plugins/`.
 | `lookups/newer_versions.py`, `lookups/end_of_life.py`, `lookups/http_cache.py` | Newer versions and end-of-life dates |
 | `ai/evidence.py` | Checks what an AI cites |
 | `ai/assistant_server.py` | The server that AI coding assistants connect to |
+| `ai/instructions/` | Everything the AI is told, shared by the plugin and `analyze`. Tune the AI here |
+| `ai/finding_brief.py` | What the AI is shown about one finding |
+| `ai/connectors/` | Claude, and OpenAI-compatible services, for `vulntracer analyze` |
+| `ai/harness/` | The built-in agent: which findings to ask about, the conversation, read-only tools |
+| `config/` | `vulntracer config`: the user's own settings and API keys |
 | `reports/` | Terminal, Markdown, HTML and JSON |
 | `plugins/vulntracer/` | One plugin folder for all the AI tools |
+
+`plugins/vulntracer/skills/vulntracer/SKILL.md` is generated. Edit the files in `ai/instructions/`,
+then run `python scripts/build_skill.py`. A test fails if the two disagree.
 
 To update osv-scanner, change the version and every checksum in `scanner/osv_scanner.py`, then run the live tests.

@@ -1,7 +1,8 @@
 # Vulntracer
 
-Scan a project's dependencies and see what to fix first. Run it in your terminal, or let your AI
-coding tool run it and check whether your code really uses the vulnerable part.
+Scan a project's dependencies and see what to fix first. Run it in your terminal, let your AI
+coding tool run it, or give it your own AI key, to check whether your code really uses the
+vulnerable part.
 
 - **Vulnerabilities** in direct and indirect packages, grouped into the updates that fix them. Each
   proposed version is checked too, so you are not sent to another vulnerable one. For an indirect
@@ -57,6 +58,21 @@ MCP can start the server with `vulntracer mcp`.
 Then ask: *"Scan this project and tell me what to fix first."* The AI reads your code to judge each
 finding. No extra API key is needed.
 
+## Use it with your own AI key
+
+For scheduled scans, CI pipelines, or anyone without an AI coding tool, Vulntracer can ask a model
+itself, with read-only access to the project:
+
+```
+pipx install 'vulntracer[ai]'
+vulntracer config set-key claude             # or: provider openai, with any OpenAI-compatible service
+vulntracer analyze
+```
+
+It works with Claude, OpenAI, services that speak OpenAI's format (such as OpenRouter or Gemini),
+and local models through Ollama. See [Analysing with your own AI key](docs/ai-analysis.md), and
+[Ways to run Vulntracer](docs/ai-modes.md) for who sees your code in each case.
+
 ## How far to trust it
 
 - Vulnerabilities, versions and dates come from public databases ([OSV](https://osv.dev),
@@ -72,8 +88,10 @@ finding. No extra API key is needed.
 ## What leaves your computer
 
 Package names and versions go to OSV, deps.dev and, for build files such as `pom.xml`, the package
-registry. For PHP they also go to Packagist. Runtime names go to endoflife.date. Vulntracer does not
-send your code anywhere. In an AI tool, the AI reads your code under that tool's own terms.
+registry. For PHP they also go to Packagist. Runtime names go to endoflife.date. `vulntracer scan`
+does not send your code anywhere. In an AI tool, the AI reads your code under that tool's own terms.
+With `vulntracer analyze`, the advisories and the parts of your code that the model asks to read go
+to the AI service you set up; nothing else does, and secret files are never shown to it.
 
 ## With Dependabot
 
