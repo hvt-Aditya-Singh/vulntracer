@@ -11,6 +11,7 @@ from rich.console import Console
 
 from . import __version__
 from .advice.updates import SEVERITY_ORDER
+from .config import commands as config_commands
 from .models import Severity
 from .pipeline import scan as scan_project
 from .report import REPORT_NAME
@@ -25,6 +26,9 @@ app = typer.Typer(
     pretty_exceptions_enable=False,
 )
 _PROBLEMS_FOUND, _COULD_NOT_SCAN = 1, 2
+
+
+app.add_typer(config_commands.app, name="config")
 
 
 class FailOn(StrEnum):
