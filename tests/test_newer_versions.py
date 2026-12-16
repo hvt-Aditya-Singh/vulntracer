@@ -1,6 +1,6 @@
-from vulntracer.lookup import LookupFailed
+from vulntracer.lookups.http_cache import LookupFailed
+from vulntracer.lookups.newer_versions import find_outdated
 from vulntracer.models import Package
-from vulntracer.registry import find_outdated
 
 
 def package(name="a", version="1.0.0", ecosystem="npm", **extra):

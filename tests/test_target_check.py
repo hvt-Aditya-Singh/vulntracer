@@ -1,9 +1,9 @@
 import pytest
 
-from vulntracer.actions import build_actions
-from vulntracer.engine import EngineError
+from vulntracer.advice.target_check import check_targets
+from vulntracer.advice.updates import build_actions
 from vulntracer.models import AffectedRange, Finding, Package, Severity
-from vulntracer.targets import check_targets
+from vulntracer.scanner.osv_scanner import EngineError
 
 
 def package(version="1.0.0", name="a"):

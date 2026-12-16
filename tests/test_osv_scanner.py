@@ -6,10 +6,10 @@ from pathlib import Path
 
 import pytest
 
-from vulntracer import engine
-from vulntracer.engine import EngineError, check_versions, ensure_scanner, run_scanner
-from vulntracer.findings import parse_osv_output
 from vulntracer.models import Package
+from vulntracer.scanner import osv_scanner
+from vulntracer.scanner.osv_results import parse_osv_output
+from vulntracer.scanner.osv_scanner import EngineError, check_versions, ensure_scanner, run_scanner
 
 FAKE = """
 import json, pathlib, sys
@@ -80,7 +80,9 @@ def test_a_crash_is_reported_with_the_scanner_message(fake_scanner, tmp_path):
 
 
 def pin(monkeypatch, content: bytes) -> None:
-    monkeypatch.setattr(engine, "_asset", lambda: ("scanner", hashlib.sha256(content).hexdigest()))
+    monkeypatch.setattr(
+        osv_scanner, "_asset", lambda: ("scanner", hashlib.sha256(content).hexdigest())
+    )
 
 
 def test_downloads_once_then_reuses(monkeypatch, tmp_path):

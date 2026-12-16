@@ -5,10 +5,10 @@ The version that fixes one problem can have another problem of its own.
 
 from collections.abc import Callable, Iterable
 
-from .actions import best_target, group_by_package
-from .graph import normal
-from .models import Finding, Package, TargetCheck
-from .versions import compare
+from ..dependencies.lockfile_graph import normal
+from ..dependencies.versions import compare
+from ..models import Finding, Package, TargetCheck
+from .updates import best_target, group_by_package
 
 Find = Callable[[list[Package]], list[Finding]]
 """Returns the known problems of these package versions."""

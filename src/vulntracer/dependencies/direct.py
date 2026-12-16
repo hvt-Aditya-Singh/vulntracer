@@ -7,8 +7,8 @@ from collections.abc import Callable, Iterable
 from pathlib import Path
 from typing import Any
 
-from .graph import Graph, Names, Unknown, normal, read_graph, read_text
-from .models import Package
+from ..models import Package
+from .lockfile_graph import Graph, Names, Unknown, normal, read_graph, read_text
 
 
 def mark_direct(packages: Iterable[Package], root: Path) -> None:

@@ -1,7 +1,7 @@
 import pytest
 
-from vulntracer.findings import parse_osv_output
 from vulntracer.models import Severity
+from vulntracer.scanner.osv_results import parse_osv_output
 
 
 def vuln(vid, *, name="pkg", events=None, severity=None, aliases=()):

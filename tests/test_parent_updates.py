@@ -1,8 +1,8 @@
 import pytest
 
-from vulntracer.lookup import LookupFailed
+from vulntracer.advice.parent_updates import find_parent_updates
+from vulntracer.lookups.http_cache import LookupFailed
 from vulntracer.models import AffectedRange, Finding, Package, Severity, TargetCheck
-from vulntracer.parents import find_parent_updates
 
 BAD = AffectedRange(fixed="1.1.0")
 

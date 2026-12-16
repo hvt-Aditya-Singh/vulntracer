@@ -7,7 +7,7 @@ from pathlib import Path
 import pytest
 
 from vulntracer import __version__
-from vulntracer.mcp_server import create_server
+from vulntracer.ai.assistant_server import create_server
 
 ROOT = Path(__file__).parent.parent
 PLUGIN = ROOT / "plugins" / "vulntracer"

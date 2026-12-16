@@ -9,7 +9,7 @@ from typing import Any
 
 import httpx
 
-from . import __version__
+from .. import __version__
 
 Fetch = Callable[[str], dict[str, Any] | None]
 """Returns the answer, or None if the service does not know the item. Raises LookupFailed."""

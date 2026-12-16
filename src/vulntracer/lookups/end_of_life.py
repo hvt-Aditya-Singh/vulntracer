@@ -7,8 +7,8 @@ from datetime import date, timedelta
 from pathlib import Path
 from typing import Any, NamedTuple
 
-from .lookup import Fetch, LookupFailed
-from .models import EolItem, Package
+from ..models import EolItem, Package
+from .http_cache import Fetch, LookupFailed
 
 INSTALLED_FOLDERS = {
     ".git", ".hg", ".svn", "node_modules", "bower_components", "vendor", ".venv", "venv",

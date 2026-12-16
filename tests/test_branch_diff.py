@@ -3,9 +3,9 @@ import subprocess
 
 import pytest
 
-from vulntracer.changes import compare_packages, export_revision, find_git
-from vulntracer.engine import EngineError
+from vulntracer.branch_diff import compare_packages, export_revision, find_git
 from vulntracer.models import Package
+from vulntracer.scanner.osv_scanner import EngineError
 
 
 def git(folder, *args):

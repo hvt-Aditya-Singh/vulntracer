@@ -2,7 +2,7 @@ import json
 
 import pytest
 
-from vulntracer.manifests import mark_direct
+from vulntracer.dependencies.direct import mark_direct
 from vulntracer.models import Package
 
 

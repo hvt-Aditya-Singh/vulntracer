@@ -1,6 +1,6 @@
 import pytest
 
-from vulntracer.ranges import BadRange, allows, choose
+from vulntracer.dependencies.version_ranges import BadRange, allows, choose
 
 
 @pytest.mark.parametrize(

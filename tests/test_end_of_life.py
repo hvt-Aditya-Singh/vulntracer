@@ -2,8 +2,8 @@ from datetime import date
 
 import pytest
 
-from vulntracer.eol import check_eol, discover_runtimes
-from vulntracer.lookup import LookupFailed
+from vulntracer.lookups.end_of_life import check_eol, discover_runtimes
+from vulntracer.lookups.http_cache import LookupFailed
 from vulntracer.models import Package
 
 TODAY = date(2026, 12, 16)

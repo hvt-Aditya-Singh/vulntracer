@@ -10,13 +10,13 @@ import typer
 from rich.console import Console
 
 from . import __version__
-from .actions import SEVERITY_ORDER
-from .engine import EngineError
+from .advice.updates import SEVERITY_ORDER
 from .models import Severity
 from .pipeline import scan as scan_project
 from .report import REPORT_NAME
 from .reports import Format, render
 from .reports.terminal import render_terminal
+from .scanner.osv_scanner import EngineError
 
 app = typer.Typer(
     help="Find risky dependencies and see what to fix first.",
@@ -100,7 +100,7 @@ def scan(
 @app.command()
 def mcp() -> None:
     """Start the server that AI tools connect to. You do not need to run this yourself."""
-    from .mcp_server import create_server
+    from .ai.assistant_server import create_server
 
     create_server().run("stdio")
 

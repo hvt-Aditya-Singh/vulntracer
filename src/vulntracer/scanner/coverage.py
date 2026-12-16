@@ -6,7 +6,7 @@ from fnmatch import fnmatch
 from pathlib import Path
 from typing import NamedTuple
 
-from .eol import walk_files
+from ..lookups.end_of_life import walk_files
 
 _MAX_BYTES = 5_000_000
 _LOCKFILES = {

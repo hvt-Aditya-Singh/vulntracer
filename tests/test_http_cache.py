@@ -1,7 +1,7 @@
 import httpx
 import pytest
 
-from vulntracer.lookup import Lookup, LookupFailed
+from vulntracer.lookups.http_cache import Lookup, LookupFailed
 
 
 def make(tmp_path, handler, **options):

@@ -1,4 +1,4 @@
-from vulntracer.actions import build_actions
+from vulntracer.advice.updates import build_actions
 from vulntracer.models import (
     AffectedRange,
     Analysis,

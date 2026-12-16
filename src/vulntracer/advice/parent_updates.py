@@ -13,13 +13,13 @@ from functools import cmp_to_key
 from typing import Any, NamedTuple
 from urllib.parse import quote
 
-from .actions import affects, best_target, group_by_package
-from .graph import normal
-from .lookup import Fetch, LookupFailed
-from .models import Finding, Package, ParentCheck, ParentUpdate, TargetCheck
-from .ranges import BadRange, choose
-from .registry import SYSTEMS
-from .versions import compare, is_newer, is_pre_release
+from ..dependencies.lockfile_graph import normal
+from ..dependencies.version_ranges import BadRange, choose
+from ..dependencies.versions import compare, is_newer, is_pre_release
+from ..lookups.http_cache import Fetch, LookupFailed
+from ..lookups.newer_versions import SYSTEMS
+from ..models import Finding, Package, ParentCheck, ParentUpdate, TargetCheck
+from .updates import affects, best_target, group_by_package
 
 Find = Callable[[list[Package]], list[Finding]]
 """Returns the known problems of these package versions."""

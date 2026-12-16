@@ -14,14 +14,14 @@ from mcp.server.fastmcp.exceptions import ToolError
 from mcp.types import ToolAnnotations
 from pydantic import Field
 
-from .actions import finding_priority
-from .engine import EngineError
+from ..advice.updates import finding_priority
+from ..models import Action, Evidence, Finding, Verdict
+from ..pipeline import scan as scan_project
+from ..report import REPORT_NAME, Report
+from ..reports import render
+from ..reports.wording import headline, parent_updates, plain, scope, severity
+from ..scanner.osv_scanner import EngineError
 from .evidence import EvidenceError, check_analysis, count_matches
-from .models import Action, Evidence, Finding, Verdict
-from .pipeline import scan as scan_project
-from .report import REPORT_NAME, Report
-from .reports import render
-from .reports.wording import headline, parent_updates, plain, scope, severity
 
 _INSTRUCTIONS = """\
 Finds vulnerable, outdated and end-of-life dependencies in a project.

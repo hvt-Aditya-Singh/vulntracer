@@ -9,9 +9,9 @@ from collections.abc import Iterable
 from pathlib import Path, PurePath
 from typing import Any
 
-from .eol import walk_files
-from .models import Analysis, Evidence, Finding, Search, Verdict
-from .report import REPORT_NAME
+from ..lookups.end_of_life import walk_files
+from ..models import Analysis, Evidence, Finding, Search, Verdict
+from ..report import REPORT_NAME
 
 _MAX_BYTES = 2_000_000
 _MIN_SNIPPET = 3

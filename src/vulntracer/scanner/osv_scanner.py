@@ -13,7 +13,7 @@ from typing import Any
 import httpx
 import platformdirs
 
-from .models import Package
+from ..models import Package
 
 SCANNER_VERSION = "2.7.1"
 _RELEASE = "https://github.com/google/osv-scanner/releases/download/v{version}/{name}"

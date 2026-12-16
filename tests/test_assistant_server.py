@@ -7,9 +7,9 @@ from mcp.client.stdio import stdio_client
 from mcp.shared.memory import create_connected_server_and_client_session
 from test_reports import make_finding, make_report
 
-from vulntracer import mcp_server
-from vulntracer.engine import EngineError
+from vulntracer.ai import assistant_server
 from vulntracer.models import ParentCheck, ParentUpdate
+from vulntracer.scanner.osv_scanner import EngineError
 
 pytestmark = pytest.mark.anyio
 FINDING = "GHSA-1:lodash@4.17.15"
@@ -34,8 +34,8 @@ def call(monkeypatch, project):
         make_finding(details="Long text.\n" * 2000),
         *(make_finding("b", f"GHSA-{i}") for i in "789654"),
     )
-    monkeypatch.setattr(mcp_server, "scan_project", lambda *a, **k: report)
-    server = mcp_server.create_server()
+    monkeypatch.setattr(assistant_server, "scan_project", lambda *a, **k: report)
+    server = assistant_server.create_server()
 
     async def call(tool, **arguments):
         async with create_connected_server_and_client_session(server) as session:
@@ -64,7 +64,7 @@ async def test_scan_errors_are_passed_on(call, project, monkeypatch):
     def fail(*args, **kwargs):
         raise EngineError("no package files")
 
-    monkeypatch.setattr(mcp_server, "scan_project", fail)
+    monkeypatch.setattr(assistant_server, "scan_project", fail)
 
     assert "no package files" in await call("scan_repository", path=str(project))
 
@@ -138,8 +138,10 @@ async def test_the_ai_is_told_what_brings_in_an_indirect_package(monkeypatch, pr
     report = make_report(finding)
     answer = ParentUpdate(name="grunt", version="1.0.3", state="update", target="1.5.3")
     report.parents = [ParentCheck(package=finding.package, updates=[answer])]
-    monkeypatch.setattr(mcp_server, "scan_project", lambda *a, **k: report)
-    async with create_connected_server_and_client_session(mcp_server.create_server()) as session:
+    monkeypatch.setattr(assistant_server, "scan_project", lambda *a, **k: report)
+    async with create_connected_server_and_client_session(
+        assistant_server.create_server()
+    ) as session:
         result = await session.call_tool("scan_repository", {"path": str(project)})
 
     update = json.loads(result.content[0].text)["updates"][0]

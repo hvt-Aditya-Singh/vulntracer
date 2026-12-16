@@ -6,9 +6,9 @@ from functools import cmp_to_key
 from typing import Any, NamedTuple
 from urllib.parse import quote
 
-from .lookup import Fetch, LookupFailed
-from .models import Outdated, Package
-from .versions import change_size, compare, is_newer, is_pre_release
+from ..dependencies.versions import change_size, compare, is_newer, is_pre_release
+from ..models import Outdated, Package
+from .http_cache import Fetch, LookupFailed
 
 SYSTEMS = {
     "npm": "npm",

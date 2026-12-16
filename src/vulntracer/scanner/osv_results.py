@@ -4,8 +4,8 @@ import re
 from functools import cmp_to_key
 from typing import Any
 
-from .models import AffectedRange, Finding, Package, Severity
-from .versions import compare, is_newer
+from ..dependencies.versions import compare, is_newer
+from ..models import AffectedRange, Finding, Package, Severity
 
 _LABELS = {
     "CRITICAL": Severity.CRITICAL,

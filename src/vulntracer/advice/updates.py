@@ -3,8 +3,8 @@
 from collections.abc import Collection, Iterable
 from functools import cmp_to_key
 
-from .models import Action, Finding, ParentCheck, Priority, Severity, TargetCheck, Verdict
-from .versions import compare, is_newer
+from ..dependencies.versions import compare, is_newer
+from ..models import Action, Finding, ParentCheck, Priority, Severity, TargetCheck, Verdict
 
 SEVERITY_ORDER = {
     Severity.CRITICAL: 0,

@@ -7,8 +7,8 @@ import tarfile
 from collections.abc import Iterable
 from pathlib import Path
 
-from .engine import EngineError
 from .models import Change, Package
+from .scanner.osv_scanner import EngineError
 
 
 def find_git(project: Path) -> Path:
