@@ -15,14 +15,14 @@ It reads npm, PyPI, Maven, Go, Cargo, NuGet, Composer, RubyGems, Dart, Elixir an
 Google's [osv-scanner](https://google.github.io/osv-scanner/). It never installs, runs or changes
 anything in your project.
 
-> Vulntracer is in early development and is not on PyPI yet. Install it from source.
+> Vulntracer is in early development.
 
 ## Install
 
-You need Python 3.11 or newer, and [pipx](https://pipx.pypa.io). In a copy of this repository:
+You need Python 3.11 or newer, and [pipx](https://pipx.pypa.io).
 
 ```
-pipx install .
+pipx install vulntracer
 ```
 
 The first scan downloads osv-scanner (about 60 MB) and verifies its checksum.
@@ -82,5 +82,5 @@ ones matter, and `--base main` shows what such a pull request fixes or introduce
 
 ## Contributing
 
-See [CONTRIBUTING.md](CONTRIBUTING.md). Report security problems as described in
-[SECURITY.md](SECURITY.md). Licensed under [Apache 2.0](LICENSE).
+See [CONTRIBUTING.md](https://github.com/hvt-rohit-mutha/vulntracer/blob/main/CONTRIBUTING.md). Report security problems as described in
+[SECURITY.md](https://github.com/hvt-rohit-mutha/vulntracer/blob/main/SECURITY.md). Licensed under [Apache 2.0](https://github.com/hvt-rohit-mutha/vulntracer/blob/main/LICENSE).

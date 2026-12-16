@@ -8,6 +8,7 @@ version = "0.1.0"
 description = "Finds vulnerable, outdated and end-of-life dependencies, and explains what to fix first."
 readme = "README.md"
 requires-python = ">=3.11"
+authors = [{ name = "Rohit Mutha" }]
 license = "Apache-2.0"
 license-files = ["LICENSE"]
 keywords = ["security", "dependencies", "vulnerabilities", "osv", "mcp"]
@@ -24,6 +25,10 @@ dependencies = [
 
 [project.optional-dependencies]
 dev = ["pytest>=8", "ruff>=0.6", "mypy>=1.11"]
+
+[project.urls]
+Repository = "https://github.com/hvt-rohit-mutha/vulntracer"
+Issues = "https://github.com/hvt-rohit-mutha/vulntracer/issues"
 
 [project.scripts]
 vulntracer = "vulntracer.cli:main"

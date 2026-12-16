@@ -2,7 +2,7 @@
   "name": "vulntracer",
   "version": "0.1.0",
   "description": "Find risky dependencies, check whether your code is affected, and see what to fix first.",
-  "author": { "name": "Vulntracer contributors" },
+  "author": { "name": "Rohit Mutha" },
   "license": "Apache-2.0",
   "keywords": ["security", "dependencies", "vulnerabilities"]
 }
