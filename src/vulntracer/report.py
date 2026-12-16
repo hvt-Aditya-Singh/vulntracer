@@ -30,6 +30,8 @@ class Report(BaseModel):
     eol: list[EolItem] = Field(default_factory=list)
     notices: list[str] = Field(default_factory=list)
     """What could not be checked."""
+    analysed_by: str | None = None
+    """The AI model that judged reachability, when Vulntracer asked one itself."""
     base: str | None = None
     """Set when only the changes since this branch or commit were reported."""
     changes: list[Change] = Field(default_factory=list)
