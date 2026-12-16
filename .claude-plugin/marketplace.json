@@ -1,0 +1,8 @@
+{
+  "name": "vulntracer",
+  "description": "Vulntracer: find risky dependencies and see what to fix first.",
+  "owner": { "name": "Vulntracer contributors" },
+  "plugins": [
+    { "name": "vulntracer", "source": "./plugins/vulntracer", "description": "Find risky dependencies, check whether your code is affected, and see what to fix first." }
+  ]
+}

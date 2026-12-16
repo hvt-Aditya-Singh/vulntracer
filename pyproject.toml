@@ -1,0 +1,51 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "vulntracer"
+version = "0.1.0"
+description = "Finds vulnerable, outdated and end-of-life dependencies, and explains what to fix first."
+readme = "README.md"
+requires-python = ">=3.11"
+license = "Apache-2.0"
+license-files = ["LICENSE"]
+keywords = ["security", "dependencies", "vulnerabilities", "osv", "mcp"]
+dependencies = [
+  "httpx>=0.27",
+  "jinja2>=3.1.6",
+  "mcp>=1.20,<2",
+  "packaging>=24",
+  "platformdirs>=4",
+  "pydantic>=2.7",
+  "rich>=13",
+  "typer>=0.12",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "ruff>=0.6", "mypy>=1.11"]
+
+[project.scripts]
+vulntracer = "vulntracer.cli:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/vulntracer"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+markers = ["live: needs the internet and the real osv-scanner (run with: pytest -m live)"]
+
+[tool.ruff]
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "S"]
+ignore = ["S603", "S607"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/*" = ["S"]
+
+[tool.mypy]
+strict = true
+files = ["src"]

@@ -1,0 +1,86 @@
+# Vulntracer
+
+Scan a project's dependencies and see what to fix first. Run it in your terminal, or let your AI
+coding tool run it and check whether your code really uses the vulnerable part.
+
+- **Vulnerabilities** in direct and indirect packages, grouped into the updates that fix them. Each
+  proposed version is checked too, so you are not sent to another vulnerable one. For an indirect
+  package, the report names the packages that bring it in and the version of each to update to, if
+  that can be worked out.
+- **End of life** for runtimes and frameworks such as Node.js, Python, Django and Angular.
+- **Newer versions** of the packages you asked for, and whether yours is deprecated.
+- **Gaps.** If something could not be checked, the report says so.
+
+It reads npm, PyPI, Maven, Go, Cargo, NuGet, Composer, RubyGems, Dart, Elixir and more, through
+Google's [osv-scanner](https://google.github.io/osv-scanner/). It never installs, runs or changes
+anything in your project.
+
+> Vulntracer is in early development and is not on PyPI yet. Install it from source.
+
+## Install
+
+You need Python 3.11 or newer, and [pipx](https://pipx.pypa.io). In a copy of this repository:
+
+```
+pipx install .
+```
+
+The first scan downloads osv-scanner (about 60 MB) and verifies its checksum.
+
+## Use it in the terminal
+
+```
+vulntracer scan                              # this folder
+vulntracer scan ../shop --all                # another folder, with every issue
+vulntracer scan --base main                  # only what your branch changes
+vulntracer scan --format html                # a page to share: vulntracer-report.html
+vulntracer scan --format json -o result.json
+vulntracer scan --fail-on high               # exit code 1 for high or critical findings
+```
+
+Exit codes: `0` finished, `1` `--fail-on` was triggered, `2` the scan could not be done.
+
+## Use it in an AI tool
+
+Install Vulntracer first, then add the plugin. Run these in a copy of this repository.
+
+| Tool | Command |
+| --- | --- |
+| Claude Code | `claude plugin marketplace add ./` then `claude plugin install vulntracer@vulntracer` |
+| Codex | `codex mcp add vulntracer -- vulntracer mcp` |
+| Antigravity | `agy plugin install ./plugins/vulntracer` |
+| Cursor | Copy `plugins/vulntracer` to `~/.cursor/plugins/local/vulntracer` |
+
+Only the Claude Code plugin has been tested in the tool itself so far. Any other tool that supports
+MCP can start the server with `vulntracer mcp`.
+
+Then ask: *"Scan this project and tell me what to fix first."* The AI reads your code to judge each
+finding. No extra API key is needed.
+
+## How far to trust it
+
+- Vulnerabilities, versions and dates come from public databases ([OSV](https://osv.dev),
+  [deps.dev](https://deps.dev), [endoflife.date](https://endoflife.date)), never from the AI.
+- When the AI says a finding is reachable, it must cite the line. Vulntracer checks that the line
+  exists. When the AI says a finding is not reachable, it must have searched for something the
+  advisory names. Vulntracer repeats those searches and shows its own counts.
+- That does not prove the reasoning, so answers say "likely". The AI cannot hide a finding. It can
+  move one down by one step, but never a critical or malicious one.
+- A clean report means no *known* vulnerabilities in what was checked.
+- Without a lockfile, versions are estimated or the project is not scanned. The report says which.
+
+## What leaves your computer
+
+Package names and versions go to OSV, deps.dev and, for build files such as `pom.xml`, the package
+registry. For PHP they also go to Packagist. Runtime names go to endoflife.date. Vulntracer does not
+send your code anywhere. In an AI tool, the AI reads your code under that tool's own terms.
+
+## With Dependabot
+
+They work side by side. Dependabot opens update pull requests on GitHub. Vulntracer tells you which
+ones matter, and `--base main` shows what such a pull request fixes or introduces.
+
+## Contributing
+
+See [CONTRIBUTING.md](CONTRIBUTING.md). Report security problems as described in
+[SECURITY.md](SECURITY.md). Licensed under [Apache 2.0](LICENSE).

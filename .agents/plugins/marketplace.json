@@ -1,0 +1,11 @@
+{
+  "name": "vulntracer",
+  "plugins": [
+    {
+      "name": "vulntracer",
+      "source": { "source": "local", "path": "./plugins/vulntracer" },
+      "policy": { "installation": "AVAILABLE", "authentication": "ON_INSTALL" },
+      "category": "Security"
+    }
+  ]
+}

@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'">
+<title>Vulntracer report: {{ report.project }}</title>
+<style>
+:root { color-scheme: light dark; --text: #1e293b; --soft: #5b6b80; --line: #d5dde7; --back: #fff; --card: #f6f8fb; --red: #b42318; --amber: #8a5300; --green: #15703a; --blue: #1d4ed8; }
+@media (prefers-color-scheme: dark) { :root { --text: #e5eaf1; --soft: #9aa8ba; --line: #334155; --back: #0f172a; --card: #1a2438; --red: #ff8a7d; --amber: #f5b95c; --green: #6fd394; --blue: #8fb4ff; } }
+body { margin: 0 auto; max-width: 60rem; padding: 2rem 1.25rem 4rem; font: 16px/1.55 system-ui, "Segoe UI", sans-serif; color: var(--text); background: var(--back); }
+h1 { font-size: 1.5rem; margin: 0; } h2 { font-size: 1.2rem; margin: 2.25rem 0 .75rem; } h3 { font-size: 1.05rem; margin: 0; overflow-wrap: anywhere; }
+.headline { font-size: 1.2rem; font-weight: 600; margin: .75rem 0 .25rem; } .bad, .critical, .high { color: var(--red); } .good { color: var(--green); } .medium, .unknown, .warn { color: var(--amber); } .low { color: var(--blue); }
+.soft { color: var(--soft); font-size: .9rem; } p { margin: .25rem 0; }
+.card { border: 1px solid var(--line); background: var(--card); border-radius: .5rem; padding: 1rem 1.15rem; margin: 0 0 .85rem; }
+ul { margin: .6rem 0 0; padding-left: 1.2rem; } li { margin: .35rem 0; overflow-wrap: anywhere; }
+.answer { border-left: 3px solid var(--line); padding-left: .75rem; margin: .4rem 0; }
+code { font: .88em ui-monospace, Consolas, monospace; overflow-wrap: anywhere; } a { color: var(--blue); } .severity { font-weight: 600; }
+</style>
+</head>
+<body>
+<h1>Vulntracer report: {{ report.project }}</h1>
+<p class="headline {{ 'bad' if report.findings else 'good' }}">{{ w.headline(report) }}</p>
+<p class="soft">{{ w.scope(report) }} Created {{ report.created.strftime("%Y-%m-%d %H:%M") }} UTC.</p>
+
+{% if report.changes %}
+<h2>What changed</h2>
+<ul>
+{% for c in report.changes %}<li><code>{{ c.name }}</code> {{ w.change(c) }}</li>
+{% endfor %}
+</ul>
+{% endif %}
+{% if report.resolved %}
+<h2>Fixed by this change</h2>
+<ul>
+{% for f in report.resolved %}<li><code>{{ f.package.name }}</code> {{ f.summary }} <span class="soft">({{ w.severity(f) }}; {{ f.advisory_ids | join(", ") }})</span></li>
+{% endfor %}
+</ul>
+{% endif %}
+
+{% for title, actions in w.by_priority(report) %}
+<h2>{{ title }} ({{ actions | length }})</h2>
+{% for action in actions %}
+<section class="card">
+<h3>{{ action.package.name }} {{ w.update(action) }}</h3>
+<p>{{ w.result(action) }}</p>
+{% for parent in w.parents(action) %}<p>{{ parent }}</p>
+{% endfor %}
+<p class="soft">{{ w.facts(action) }} · {{ action.package.locations | join(", ") }}</p>
+<ul>
+{% for f in action.findings %}
+<li><span class="severity {{ f.severity.value }}">{{ w.severity(f) | capitalize }}</span>: {{ f.summary }}
+<span class="soft">({{ f.advisory_ids | join(", ") }}; {{ "fixed in " ~ f.fixed_version if f.fixed_version else "no fix yet" }}{% for link in web_links(f.references)[:1] %}; <a href="{{ link }}" rel="noopener noreferrer">details</a>{% endfor %})</span>
+{% if f.analysis %}
+<div class="answer">
+<p><b>{{ w.verdict(f) }}.</b> {{ f.analysis.explanation }}</p>
+{% for e in f.analysis.evidence %}<p><code>{{ e.file }}:{{ e.line }}</code> <code>{{ e.snippet }}</code></p>
+{% endfor %}
+{% for s in f.analysis.searches %}<p class="soft">Searched for {{ w.search(s) }}</p>
+{% endfor %}
+{% if f.analysis.upgrade_notes %}<p><b>Updating{{ " (" ~ w.EFFORT[f.analysis.effort] ~ " effort)" if f.analysis.effort else "" }}:</b> {{ f.analysis.upgrade_notes }}</p>{% endif %}
+</div>
+{% endif %}
+</li>
+{% endfor %}
+</ul>
+</section>
+{% endfor %}
+{% endfor %}
+
+{% if report.eol %}
+<h2>End of life</h2>
+<ul>
+{% for i in report.eol %}<li><b>{{ i.label }} {{ i.version }}</b>: <span class="{{ 'bad' if i.ended else 'warn' }}">{{ w.end_of_life(i) }}</span> <span class="soft">{{ i.location }}</span></li>
+{% endfor %}
+</ul>
+{% endif %}
+{% if report.outdated %}
+<h2>Newer versions</h2>
+<ul>
+{% for o in report.outdated %}<li><code>{{ o.package.name }}</code> {{ w.outdated(o) }}</li>
+{% endfor %}
+</ul>
+{% endif %}
+{% if report.notices %}
+<h2>Not checked</h2>
+<ul>
+{% for n in report.notices %}<li>{{ n }}</li>
+{% endfor %}
+</ul>
+{% endif %}
+<p class="soft" style="margin-top:2.5rem">Made by Vulntracer {{ report.vulntracer_version }} with osv-scanner {{ report.scanner_version }}. Reachability answers are estimates.</p>
+</body>
+</html>
